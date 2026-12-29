@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>打邊爐小廚神 - 幼兒粵語互動遊戲</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Rounded cute font for Traditional Chinese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-warm: #FFF8EE;
+      --primary: #FF7A45;
+      --primary-dark: #E05A2B;
+      --secondary: #FFB84D;
+      --accent-green: #52C41A;
+      --accent-blue: #36CFC9;
+      --text-main: #4A3728;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-warm);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 3D Cute Buttons */
+    .btn-cute {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14);
+    }
+    .btn-cute:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    /* Floating & Bouncing Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes happyJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-18px) scale(1.08); }
+      60% { transform: translateY(-4px) scale(0.96); }
+    }
+    .animate-jump {
+      animation: happyJump 0.65s ease-in-out;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 1.8s ease-in-out infinite;
+    }
+
+    /* Hotpot Steam & Bubbles */
+    @keyframes steamRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      35% { opacity: 0.7; }
+      100% { transform: translateY(-58px) scale(1.5); opacity: 0; }
+    }
+    .steam {
+      position: absolute;
+      bottom: 85%;
+      width: 24px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 50%;
+      filter: blur(4px);
+      pointer-events: none;
+      animation: steamRise 2.2s infinite ease-out;
+    }
+
+    @keyframes bubblePop {
+      0% { transform: translateY(8px) scale(0.4); opacity: 0; }
+      50% { opacity: 0.9; }
+      100% { transform: translateY(-12px) scale(1.1); opacity: 0; }
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      pointer-events: none;
+      animation: bubblePop 1.2s infinite ease-in;
+    }
+
+    /* Stirring Animation */
+    @keyframes stirRotate {
+      0% { transform: rotate(0deg) translateX(8px); }
+      50% { transform: rotate(180deg) translateX(8px); }
+      100% { transform: rotate(360deg) translateX(8px); }
+    }
+    .stirring {
+      animation: stirRotate 0.7s linear infinite;
+    }
+
+    /* Flying item effect */
+    .flying-item {
+      position: fixed;
+      z-index: 9999;
+      font-size: 3rem;
+      pointer-events: none;
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Scrollbar for horizontal lists */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Location Themes */
+    .theme-supermarket {
+      background: linear-gradient(180deg, #E6F7FF 0%, #FFF9E6 100%);
+    }
+    .theme-market {
+      background: linear-gradient(180deg, #FFF0E0 0%, #FFE6C7 100%);
+    }
+    .theme-home {
+      background: linear-gradient(180deg, #FFF4E6 0%, #FFE8CC 100%);
+    }
+
+    /* Confetti animation */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      font-size: 1.8rem;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall linear forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Top Navigation & Progress Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-4 border-orange-200 px-3 py-2 sm:px-5 shadow-sm">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Title -->
+      <div class="flex items-center gap-2">
+        <span class="text-3xl sm:text-4xl">🍲</span>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-black text-orange-600 leading-tight">打邊爐小廚神</h1>
+          <p id="stageLabel" class="text-xs sm:text-sm font-bold text-amber-700">第 1 關：揀地點</p>
+        </div>
+      </div>
+
+      <!-- Progress Steps -->
+      <div class="hidden md:flex items-center gap-2" id="progressSteps">
+        <div data-step="1" class="step-dot w-9 h-9 rounded-full flex items-center justify-center font-black text-sm bg-orange-500 text-white shadow">1</div>
+        <div class="w-6 h-1 bg-orange-200 rounded"></div>
+        <div data-step="2" class="step-dot w-9 h-9 rounded-full flex items-center justify-center font-black text-sm bg-orange-100 text-orange-400">2</div>
+        <div class="w-6 h-1 bg-orange-200 rounded"></div>
+        <div data-step="3" class="step-dot w-9 h-9 rounded-full flex items-center justify-center font-black text-sm bg-orange-100 text-orange-400">3</div>
+        <div class="w-6 h-1 bg-orange-200 rounded"></div>
+        <div data-step="4" class="step-dot w-9 h-9 rounded-full flex items-center justify-center font-black text-sm bg-orange-100 text-orange-400">4</div>
+      </div>
+
+      <!-- Right Controls: Replay Speech & Parent Tips -->
+      <div class="flex items-center gap-2">
+        <button id="replaySpeechBtn" onclick="replayLastSpeech()" class="btn-cute bg-sky-400 hover:bg-sky-500 text-white font-black px-3 py-2 sm:px-4 rounded-2xl text-sm sm:text-base flex items-center gap-1.5" title="重聽語音">
+          <span class="text-lg">🔊</span>
+          <span>重聽</span>
+        </button>
+        <button onclick="toggleParentModal(true)" class="btn-cute bg-amber-400 hover:bg-amber-500 text-amber-950 font-black px-3 py-2 sm:px-4 rounded-2xl text-sm sm:text-base flex items-center gap-1.5" title="家長提示">
+          <span class="text-lg">👨‍👩‍👧</span>
+          <span class="hidden sm:inline">家長提示</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Language Mission Banner -->
+  <div class="w-full bg-yellow-100 border-b-2 border-yellow-300 px-4 py-2">
+    <div class="max-w-5xl mx-auto flex items-center justify-center gap-2 text-center">
+      <span class="text-xl sm:text-2xl">🗣️</span>
+      <p id="missionText" class="text-sm sm:text-lg font-extrabold text-amber-900">
+        語言小任務：今日想去超級市場定街市買餸呀？大聲講出嚟！
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Stage Container -->
+  <main id="appMain" class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 flex flex-col">
+
+    <!-- ==================== STAGE 1: 選擇採購地點 ==================== -->
+    <section id="stage1" class="flex-1 flex flex-col items-center justify-center gap-6 py-4">
+      <div class="text-center space-y-2">
+        <div class="text-5xl sm:text-6xl animate-float">🛒🍲</div>
+        <h2 class="text-2xl sm:text-4xl font-black text-orange-600">今日我哋去邊度買餸？</h2>
+        <p class="text-base sm:text-xl font-bold text-amber-800">撳一下你鍾意嘅地方，然後跟住讀一次！</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-3xl">
+        <!-- Supermarket Card -->
+        <button onclick="chooseLocation('supermarket')" class="btn-cute group bg-gradient-to-b from-sky-100 to-white border-4 border-sky-400 rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-4 hover:from-sky-200 transition-colors">
+          <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-sky-200 flex items-center justify-center text-6xl sm:text-7xl shadow-inner group-hover:scale-110 transition-transform">
+            🏪
+          </div>
+          <div class="text-center">
+            <h3 class="text-2xl sm:text-3xl font-black text-sky-700">超級市場</h3>
+            <p class="text-sm sm:text-base font-bold text-sky-600 mt-1">涼浸浸・整齊乾淨・推手推車</p>
+          </div>
+          <span class="bg-sky-500 text-white font-black px-5 py-2 rounded-full text-base sm:text-lg">去超級市場 ➔</span>
+        </button>
+
+        <!-- Wet Market Card -->
+        <button onclick="chooseLocation('market')" class="btn-cute group bg-gradient-to-b from-orange-100 to-white border-4 border-orange-400 rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-4 hover:from-orange-200 transition-colors">
+          <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-orange-200 flex items-center justify-center text-6xl sm:text-7xl shadow-inner group-hover:scale-110 transition-transform">
+            🏮
+          </div>
+          <div class="text-center">
+            <h3 class="text-2xl sm:text-3xl font-black text-orange-700">傳統街市</h3>
+            <p class="text-sm sm:text-base font-bold text-orange-600 mt-1">好熱鬧・新鮮蔬菜・好有人情味</p>
+          </div>
+          <span class="bg-orange-500 text-white font-black px-5 py-2 rounded-full text-base sm:text-lg">去傳統街市 ➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: 採購食材 ==================== -->
+    <section id="stage2" class="hidden flex-1 flex flex-col gap-4 pb-28">
+      <!-- Scene Header -->
+      <div id="shopBanner" class="rounded-3xl p-4 sm:p-5 border-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span id="shopIcon" class="text-4xl sm:text-5xl">🏪</span>
+          <div>
+            <h2 id="shopTitle" class="text-xl sm:text-3xl font-black">超級市場</h2>
+            <p id="shopDesc" class="text-sm sm:text-base font-bold opacity-85">撳一下食材，會讀出佢嘅名同埋味道呀！</p>
+          </div>
+        </div>
+        <button onclick="goToStage(1)" class="btn-cute bg-white/90 text-amber-900 font-bold px-3 py-1.5 rounded-2xl text-sm border-2 border-amber-200">
+          ⬅ 轉地點
+        </button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Items Grid -->
+      <div id="itemsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Fixed Bottom Shopping Cart Bar -->
+      <div class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t-4 border-orange-300 px-3 py-3 shadow-2xl">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <div id="basketIcon" class="text-3xl sm:text-4xl bg-orange-100 p-2 rounded-2xl border-2 border-orange-300">🧺</div>
+            <div class="flex-1 overflow-hidden">
+              <div class="flex items-center gap-2">
+                <span class="font-black text-orange-700 text-sm sm:text-base">購物籃</span>
+                <span id="cartCountBadge" class="bg-orange-500 text-white text-xs font-black px-2 py-0.5 rounded-full">0 件</span>
+              </div>
+              <div id="cartPreview" class="flex gap-1 overflow-x-auto no-scrollbar mt-1 text-2xl h-8 items-center">
+                <span class="text-xs sm:text-sm font-bold text-gray-400">仲未有食材，最少揀 3 款啦！</span>
+              </div>
+            </div>
+          </div>
+
+          <button id="checkoutBtn" onclick="checkoutAndGoHome()" disabled class="btn-cute bg-gray-300 text-gray-500 font-black px-5 py-3 rounded-2xl text-base sm:text-lg whitespace-nowrap cursor-not-allowed">
+            揀多 <span id="moreNeeded">3</span> 款先
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: 準備與打邊爐 ==================== -->
+    <section id="stage3" class="hidden flex-1 flex flex-col gap-4">
+      <div class="bg-white/90 rounded-3xl p-3 sm:p-4 border-4 border-amber-300 shadow-sm text-center">
+        <h2 class="text-xl sm:text-3xl font-black text-orange-600">🏠 返到屋企準備打邊爐啦！</h2>
+        <!-- Soup Base Selection -->
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <span class="font-black text-amber-800 text-sm sm:text-base">揀個湯底：</span>
+          <button onclick="selectSoup('tomato')" id="soup-tomato" class="btn-cute soup-btn bg-red-100 border-2 border-red-400 text-red-800 font-black px-3 py-1.5 rounded-2xl text-sm sm:text-base">
+            🍅 番茄湯
+          </button>
+          <button onclick="selectSoup('chicken')" id="soup-chicken" class="btn-cute soup-btn bg-amber-100 border-2 border-amber-400 text-amber-900 font-black px-3 py-1.5 rounded-2xl text-sm sm:text-base">
+            🍗 清雞湯
+          </button>
+          <button onclick="selectSoup('corn')" id="soup-corn" class="btn-cute soup-btn bg-yellow-100 border-2 border-yellow-400 text-yellow-900 font-black px-3 py-1.5 rounded-2xl text-sm sm:text-base">
+            🌽 粟米湯
+          </button>
+        </div>
+      </div>
+
+      <!-- Cooking Area -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center flex-1">
+        <!-- Left: Bought Ingredients to put in pot -->
+        <div class="md:col-span-4 bg-white/90 rounded-3xl p-4 border-4 border-orange-200 shadow-sm flex flex-col gap-3">
+          <h3 class="text-lg font-black text-orange-700 text-center">👇 撳食材放落煲度</h3>
+          <div id="potIngredientTray" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-2 gap-2 max-h-60 overflow-y-auto p-1">
+            <!-- Rendered by JS -->
+          </div>
+          <p id="drinksNote" class="hidden text-xs sm:text-sm font-bold text-sky-700 bg-sky-50 p-2 rounded-xl text-center">
+            🥤 飲品唔使煮，一陣可以直接分畀屋企人飲！
+          </p>
+        </div>
+
+        <!-- Center/Right: Hotpot Pot & Actions -->
+        <div class="md:col-span-8 flex flex-col items-center justify-center gap-4">
+          <!-- Hotpot Visual -->
+          <div class="relative w-72 h-60 sm:w-80 sm:h-64 flex items-center justify-center mt-4">
+            <!-- Steam puffs -->
+            <div id="steamContainer" class="absolute inset-x-0 top-0 flex justify-around pointer-events-none">
+              <div class="steam" style="left: 22%; animation-delay: 0s;"></div>
+              <div class="steam" style="left: 48%; animation-delay: 0.7s;"></div>
+              <div class="steam" style="left: 72%; animation-delay: 1.4s;"></div>
+            </div>
+
+            <!-- Pot Handles -->
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-14 bg-orange-600 rounded-l-3xl border-4 border-orange-800 shadow-md"></div>
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-14 bg-orange-600 rounded-r-3xl border-4 border-orange-800 shadow-md"></div>
+
+            <!-- Pot Body -->
+            <div id="potDropZone" class="relative w-60 h-48 sm:w-68 sm:h-52 bg-orange-500 rounded-b-[4rem] rounded-t-3xl border-4 border-orange-800 shadow-2xl flex items-center justify-center p-3 overflow-hidden">
+              <!-- Soup Surface -->
+              <div id="soupSurface" class="relative w-full h-36 sm:h-40 rounded-full border-4 border-white/60 shadow-inner flex flex-wrap items-center justify-center gap-1 p-4 transition-colors duration-500 bg-amber-300">
+                <!-- Bubbles -->
+                <div class="bubble w-4 h-4 left-6 bottom-6" style="animation-delay: 0s;"></div>
+                <div class="bubble w-3 h-3 right-8 bottom-8" style="animation-delay: 0.5s;"></div>
+                <div class="bubble w-5 h-5 left-1/2 top-6" style="animation-delay: 0.9s;"></div>
+                <!-- Ingredients inside pot -->
+                <div id="potContents" class="relative z-10 flex flex-wrap items-center justify-center gap-1 text-3xl sm:text-4xl">
+                  <span id="potEmptyHint" class="text-sm font-black text-amber-900/70 bg-white/60 px-3 py-1 rounded-full">未有餸，放啲落去啦！</span>
+                </div>
+              </div>
+
+              <!-- Lid Overlay (when covered) -->
+              <div id="potLid" class="hidden absolute inset-0 bg-gradient-to-b from-amber-100 to-amber-300 border-4 border-amber-700 rounded-full z-20 flex flex-col items-center justify-center shadow-xl transition-all duration-300">
+                <div class="w-16 h-6 bg-orange-600 rounded-full border-4 border-orange-800 mb-1 shadow"></div>
+                <span class="font-black text-amber-900 text-lg">冚好蓋・煮緊啦！</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full max-w-md bg-white/90 rounded-2xl p-3 border-2 border-amber-300 shadow-sm">
+            <div class="flex justify-between items-center mb-1">
+              <span id="cookStatusText" class="font-black text-amber-900 text-sm sm:text-base">放食材落煲就可以開始煮！</span>
+              <span id="cookPercent" class="font-black text-orange-600 text-sm sm:text-base">0%</span>
+            </div>
+            <div class="w-full h-5 bg-amber-100 rounded-full overflow-hidden border-2 border-amber-300">
+              <div id="cookProgressBar" class="h-full w-0 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 transition-all duration-300 rounded-full"></div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="stirBtn" onclick="stirPot()" disabled class="btn-cute bg-sky-400 text-white font-black px-5 py-3 rounded-2xl text-base sm:text-lg opacity-50 cursor-not-allowed flex items-center gap-2">
+              <span>🥄</span> 攪拌下
+            </button>
+            <button id="lidBtn" onclick="toggleLid()" disabled class="btn-cute bg-purple-400 text-white font-black px-5 py-3 rounded-2xl text-base sm:text-lg opacity-50 cursor-not-allowed flex items-center gap-2">
+              <span>♨️</span> <span id="lidBtnText">冚蓋煮</span>
+            </button>
+            <button id="finishCookBtn" onclick="goToStage(4)" class="hidden btn-cute bg-green-500 hover:bg-green-600 text-white font-black px-6 py-3 rounded-2xl text-lg sm:text-xl animate-pulse-soft flex items-center gap-2">
+              <span>🍽️</span> 煮熟啦！去分食物
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: 分食物畀屋企人 ==================== -->
+    <section id="stage4" class="hidden flex-1 flex flex-col gap-4">
+      <div class="text-center bg-white/90 rounded-3xl p-3 sm:p-4 border-4 border-amber-300 shadow-sm">
+        <h2 class="text-xl sm:text-3xl font-black text-orange-600">🍽️ 煮熟啦！一齊開飯啦！</h2>
+        <p class="text-sm sm:text-base font-bold text-amber-800">先揀下面一款食物或飲品，再撳一下想分畀邊位屋企人！</p>
+      </div>
+
+      <!-- Speak Along Card (shown when feeding) -->
+      <div id="speakAlongCard" class="hidden bg-gradient-to-r from-yellow-100 to-orange-100 border-4 border-orange-400 rounded-3xl p-4 text-center shadow-md animate-pulse-soft">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <span class="bg-orange-500 text-white font-black px-3 py-1 rounded-full text-sm">跟住讀一次</span>
+          <p id="speakAlongSentence" class="text-xl sm:text-3xl font-black text-orange-700">「爸爸，請食肥牛！」</p>
+          <button onclick="replayLastSpeech()" class="btn-cute bg-sky-400 text-white font-black px-3 py-1.5 rounded-2xl text-sm">🔊 再聽</button>
+        </div>
+      </div>
+
+      <!-- Family Members Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Dad -->
+        <button onclick="giveFoodTo('dad')" id="char-dad" class="btn-cute bg-sky-50 border-4 border-sky-300 rounded-3xl p-4 flex flex-col items-center gap-2 hover:bg-sky-100 relative">
+          <!-- Speech Bubble -->
+          <div id="bubble-dad" class="bg-white border-2 border-sky-400 rounded-2xl px-3 py-1.5 text-sm font-black text-sky-800 shadow-sm">
+            想食啲熱辣辣嘅餸～
+          </div>
+          <div id="avatar-dad" class="text-6xl sm:text-7xl">👨</div>
+          <span class="text-xl font-black text-sky-900">爸爸</span>
+          <div id="plate-dad" class="min-h-[42px] w-full bg-white/80 rounded-2xl border-2 border-dashed border-sky-300 flex flex-wrap items-center justify-center gap-1 p-1 text-2xl">
+            <span class="text-xs text-gray-400 font-bold">空碟子</span>
+          </div>
+        </button>
+
+        <!-- Mom -->
+        <button onclick="giveFoodTo('mom')" id="char-mom" class="btn-cute bg-pink-50 border-4 border-pink-300 rounded-3xl p-4 flex flex-col items-center gap-2 hover:bg-pink-100 relative">
+          <div id="bubble-mom" class="bg-white border-2 border-pink-400 rounded-2xl px-3 py-1.5 text-sm font-black text-pink-800 shadow-sm">
+            有冇飲品或者菜呀？
+          </div>
+          <div id="avatar-mom" class="text-6xl sm:text-7xl">👩</div>
+          <span class="text-xl font-black text-pink-900">媽媽</span>
+          <div id="plate-mom" class="min-h-[42px] w-full bg-white/80 rounded-2xl border-2 border-dashed border-pink-300 flex flex-wrap items-center justify-center gap-1 p-1 text-2xl">
+            <span class="text-xs text-gray-400 font-bold">空碟子</span>
+          </div>
+        </button>
+
+        <!-- Kid (Self) -->
+        <button onclick="giveFoodTo('kid')" id="char-kid" class="btn-cute bg-amber-50 border-4 border-amber-300 rounded-3xl p-4 flex flex-col items-center gap-2 hover:bg-amber-100 relative">
+          <div id="bubble-kid" class="bg-white border-2 border-amber-400 rounded-2xl px-3 py-1.5 text-sm font-black text-amber-800 shadow-sm">
+            我都要食好味嘅！
+          </div>
+          <div id="avatar-kid" class="text-6xl sm:text-7xl">🧒</div>
+          <span class="text-xl font-black text-amber-900">我（自己）</span>
+          <div id="plate-kid" class="min-h-[42px] w-full bg-white/80 rounded-2xl border-2 border-dashed border-amber-300 flex flex-wrap items-center justify-center gap-1 p-1 text-2xl">
+            <span class="text-xs text-gray-400 font-bold">空碟子</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Ready Food Tray -->
+      <div class="bg-white/95 rounded-3xl p-4 border-4 border-orange-300 shadow-md">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-black text-orange-700 text-base sm:text-lg">🍲 煮好嘅食物同飲品（揀一款先）：</h3>
+          <span id="remainingCount" class="text-sm font-black bg-orange-100 text-orange-700 px-3 py-1 rounded-full">剩低 0 款</span>
+        </div>
+        <div id="serveTray" class="flex flex-wrap gap-2 sm:gap-3 justify-center">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CELEBRATION MODAL ==================== -->
+  <div id="celebrationModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-8 border-yellow-400 rounded-[2.5rem] p-6 sm:p-8 max-w-md w-full text-center shadow-2xl space-y-4">
+      <div class="text-7xl sm:text-8xl animate-bounce">🏆</div>
+      <h2 class="text-3xl sm:text-4xl font-black text-orange-600">大滿足！好叻呀！</h2>
+      <div class="bg-yellow-100 border-4 border-yellow-300 rounded-3xl p-4">
+        <p class="text-lg font-black text-amber-800">頒發獎章：</p>
+        <p class="text-2xl sm:text-3xl font-black text-orange-600 mt-1">🥇 打邊爐小廚神</p>
+      </div>
+      <p class="text-base sm:text-lg font-bold text-amber-900">
+        你識得買餸、煮嘢食，仲識得有禮貌分畀屋企人，真係超級乖！
+      </p>
+      <button onclick="resetGame()" class="btn-cute w-full bg-orange-500 hover:bg-orange-600 text-white font-black py-4 rounded-2xl text-xl sm:text-2xl">
+        🔄 再玩一次
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PARENT TIPS MODAL ==================== -->
+  <div id="parentModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-amber-400 rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b-2 border-amber-100 pb-3">
+        <h3 class="text-xl sm:text-2xl font-black text-amber-800 flex items-center gap-2">
+          <span>👨‍👩‍👧</span> 家長引導小貼士
+        </h3>
+        <button onclick="toggleParentModal(false)" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-black w-9 h-9 rounded-full text-lg">✕</button>
+      </div>
+
+      <div class="space-y-3 text-sm sm:text-base font-medium text-amber-950 leading-relaxed">
+        <div class="bg-sky-50 p-3 rounded-2xl border-2 border-sky-200">
+          <p class="font-black text-sky-800 mb-1">第 1 關：揀地點（表達意願）</p>
+          <p>問幼兒：「你想去邊度買餸？」「超級市場有冷氣定街市熱鬧啲？」鼓勵佢講完整句子：「我想去街市買餸！」</p>
+        </div>
+
+        <div class="bg-green-50 p-3 rounded-2xl border-2 border-green-200">
+          <p class="font-black text-green-800 mb-1">第 2 關：採購食材（名詞與形容詞）</p>
+          <p>練習分類概念（蔬菜、肉類、海鮮、飲品），並引導幼兒跟讀形容詞，例如：「綠油油嘅生菜」、「爽口嘅魚蛋」、「酸酸甜甜嘅檸檬茶」。</p>
+        </div>
+
+        <div class="bg-orange-50 p-3 rounded-2xl border-2 border-orange-200">
+          <p class="font-black text-orange-800 mb-1">第 3 關：打邊爐（動作詞與觀察）</p>
+          <p>讓幼兒邊做邊講動作詞：「放落去」、「攪拌」、「冚蓋」、「等佢滾」。可以問：「啲湯冒緊煙，係咪好熱呀？」</p>
+        </div>
+
+        <div class="bg-pink-50 p-3 rounded-2xl border-2 border-pink-200">
+          <p class="font-black text-pink-800 mb-1">第 4 關：分食物（禮貌與社交句子）</p>
+          <p>配合畫面上的「跟住讀一次」提示卡，練習：「爸爸，請食肥牛！」「媽媽，請飲蘋果汁！」家長亦可回應：「多謝你，好好味呀！」</p>
+        </div>
+      </div>
+
+      <button onclick="toggleParentModal(false)" class="btn-cute w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-3 rounded-2xl text-lg">
+        知道啦，繼續玩！
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Message Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-amber-900 text-white font-black px-5 py-2.5 rounded-full shadow-xl text-sm sm:text-base whitespace-nowrap">
+    訊息
+  </div>
+
+  <script>
+    // ==================== GAME DATA ====================
+    const CATEGORIES = [
+      { id: 'veg', name: '蔬菜', emoji: '🥬', color: 'bg-green-100 border-green-400 text-green-800' },
+      { id: 'meat', name: '肉類', emoji: '🥩', color: 'bg-red-100 border-red-400 text-red-800' },
+      { id: 'seafood', name: '海鮮', emoji: '🦐', color: 'bg-sky-100 border-sky-400 text-sky-800' },
+      { id: 'drink', name: '飲品', emoji: '🧃', color: 'bg-amber-100 border-amber-400 text-amber-800' },
+    ];
+
+    const INGREDIENTS = [
+      // 蔬菜
+      { id: 'baby_cabbage', cat: 'veg', name: '娃娃菜', emoji: '🥬', adj: '鮮甜嘅娃娃菜', desc: '黃綠色・軟淋淋', isDrink: false },
+      { id: 'corn', cat: 'veg', name: '粟米', emoji: '🌽', adj: '金黃色嘅粟米', desc: '甜滋滋・一粒粒', isDrink: false },
+      { id: 'enoki', cat: 'veg', name: '金針菇', emoji: '🍄', adj: '白雪雪嘅金針菇', desc: '幼長・爽口彈牙', isDrink: false },
+      { id: 'lettuce', cat: 'veg', name: '生菜', emoji: '🥗', adj: '綠油油嘅生菜', desc: '翠綠・脆卜卜', isDrink: false },
+      // 肉類
+      { id: 'beef', cat: 'meat', name: '肥牛', emoji: '🥩', adj: '香噴噴嘅肥牛', desc: '紅白色・好嫩滑', isDrink: false },
+      { id: 'pork', cat: 'meat', name: '豬肉片', emoji: '🥓', adj: '薄切嘅豬肉片', desc: '粉紅色・好惹味', isDrink: false },
+      { id: 'chicken', cat: 'meat', name: '雞肉', emoji: '🍗', adj: '嫩滑嘅雞肉', desc: '滑溜溜・好好食', isDrink: false },
+      { id: 'beefball', cat: 'meat', name: '牛丸', emoji: '🧆', adj: '彈牙嘅牛丸', desc: '圓碌碌・好好嚼', isDrink: false },
+      // 海鮮
+      { id: 'shrimp', cat: 'seafood', name: '鮮蝦', emoji: '🦐', adj: '鮮甜嘅蝦', desc: '煮熟會變橙紅色', isDrink: false },
+      { id: 'fishball', cat: 'seafood', name: '魚蛋', emoji: '🍡', adj: '爽口嘅魚蛋', desc: '白白圓圓・好彈牙', isDrink: false },
+      { id: 'squid', cat: 'seafood', name: '魷魚', emoji: '🦑', adj: '爽脆嘅魷魚', desc: '一圈圈・好新鮮', isDrink: false },
+      { id: 'scallop', cat: 'seafood', name: '帶子', emoji: '🦪', adj: '肥美嘅帶子', desc: '大海嘅鮮味', isDrink: false },
+      // 飲品
+      { id: 'sugarcane', cat: 'drink', name: '竹蔗茅根', emoji: '🥤', adj: '清甜嘅竹蔗茅根', desc: '凍冰冰・好解渴', isDrink: true },
+      { id: 'apple_juice', cat: 'drink', name: '蘋果汁', emoji: '🧃', adj: '甜甜嘅蘋果汁', desc: '果香滿滿', isDrink: true },
+      { id: 'lemon_tea', cat: 'drink', name: '檸檬茶', emoji: '🧋', adj: '酸酸甜甜嘅檸檬茶', desc: '香港人最鍾意', isDrink: true },
+      { id: 'water', cat: 'drink', name: '清水', emoji: '💧', adj: '清爽嘅清水', desc: '健康又解渴', isDrink: true },
+    ];
+
+    const SOUPS = {
+      tomato: { name: '番茄湯', bg: '#FF7875', speech: '揀咗紅通通、酸酸甜甜嘅番茄湯！' },
+      chicken: { name: '清雞湯', bg: '#FFD666', speech: '揀咗金黃色、好香嘅清雞湯！' },
+      corn: { name: '粟米湯', bg: '#FFF566', speech: '揀咗甜滋滋嘅粟米湯！' },
+    };
+
+    const FAMILY = {
+      dad: { name: '爸爸', thanks: ['多謝你，好好味呀！', '爸爸好鍾意食呀！', '乖仔乖女，好叻呀！'] },
+      mom: { name: '媽媽', thanks: ['多謝寶貝，好香呀！', '真係好識照顧媽媽！', '好好飲，好開心呀！'] },
+      kid: { name: '我', thanks: ['嘩！好好味呀！', '我自己整嘅特別好食！', '大滿足呀！'] },
+    };
+
+    // ==================== STATE ====================
+    let state = {
+      stage: 1,
+      location: null,
+      activeCat: 'veg',
+      cart: [],            // array of item objects (with uid)
+      selectedSoup: 'chicken',
+      potItems: [],        // items put into the pot
+      cookProgress: 0,
+      isLidOn: false,
+      isCooked: false,
+      serveItems: [],      // items left to serve
+      selectedServeUid: null,
+      lastSpeech: '歡迎嚟到打邊爐小廚神！今日你想去超級市場定傳統街市買餸呀？',
+      cookTimer: null,
+    };
+
+    // ==================== SPEECH SYNTHESIS (Cantonese Preferred) ====================
+    let selectedVoice = null;
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      // Priority: zh-HK > zh-TW > zh-CN > any Chinese
+      selectedVoice =
+        voices.find(v => v.lang.toLowerCase().includes('zh-hk')) ||
+        voices.find(v => v.lang.toLowerCase().includes('yue')) ||
+        voices.find(v => v.lang.toLowerCase().includes('zh-tw')) ||
+        voices.find(v => v.lang.toLowerCase().includes('zh-cn')) ||
+        voices.find(v => v.lang.toLowerCase().startsWith('zh')) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speak(text) {
+      state.lastSpeech = text;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        if (selectedVoice) {
+          utter.voice = selectedVoice;
+          utter.lang = selectedVoice.lang;
+        } else {
+          utter.lang = 'zh-HK';
+        }
+        utter.rate = 0.92; // Slightly slower for 4-6yo kids
+        utter.pitch = 1.08;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.warn('Speech synthesis error:', e);
+      }
+    }
+
+    function replayLastSpeech() {
+      speak(state.lastSpeech);
+      showToast('🔊 正在重聽語音...');
+    }
+
+    // ==================== TOAST HELPER ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
+    }
+
+    // ==================== NAVIGATION & PROGRESS ====================
+    function goToStage(num) {
+      state.stage = num;
+      ['stage1', 'stage2', 'stage3', 'stage4'].forEach((id, idx) => {
+        document.getElementById(id).classList.toggle('hidden', idx + 1 !== num);
+      });
+
+      const labels = [
+        '第 1 關：揀地點',
+        '第 2 關：採購食材',
+        '第 3 關：準備與打邊爐',
+        '第 4 關：分食物畀屋企人',
+      ];
+      document.getElementById('stageLabel').textContent = labels[num - 1];
+
+      // Update progress dots
+      document.querySelectorAll('.step-dot').forEach(dot => {
+        const s = Number(dot.dataset.step);
+        if (s <= num) {
+          dot.className = 'step-dot w-9 h-9 rounded-full flex items-center justify-center font-black text-sm bg-orange-500 text-white shadow';
+        } else {
+          dot.className = 'step-dot w-9 h-9 rounded-full flex items-center justify-center font-black text-sm bg-orange-100 text-orange-400';
+        }
+      });
+
+      // Body background theme
+      document.body.classList.remove('theme-supermarket', 'theme-market', 'theme-home');
+      if (num === 2) {
+        document.body.classList.add(state.location === 'supermarket' ? 'theme-supermarket' : 'theme-market');
+      } else if (num >= 3) {
+        document.body.classList.add('theme-home');
+      }
+
+      // Stage specific setup
+      const missionEl = document.getElementById('missionText');
+      if (num === 1) {
+        missionEl.textContent = '語言小任務：今日想去超級市場定街市買餸呀？大聲講出嚟！';
+      } else if (num === 2) {
+        missionEl.textContent = '語言小任務：撳吓食材，跟住讀出佢嘅顏色、味道同名稱！';
+        renderStage2();
+      } else if (num === 3) {
+        missionEl.textContent = '語言小任務：邊放食材邊講「放落去啦！」「攪拌下！」「滾緊啦！」';
+        setupStage3();
+      } else if (num === 4) {
+        missionEl.textContent = '語言小任務：講完整句子「爸爸，請食肥牛！」、「媽媽，請飲果汁！」';
+        setupStage4();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== STAGE 1: LOCATION ====================
+    function chooseLocation(loc) {
+      state.location = loc;
+      if (loc === 'supermarket') {
+        speak('我哋去超級市場買餸啦！');
+      } else {
+        speak('我哋去傳統街市買餸啦！');
+      }
+      goToStage(2);
+    }
+
+    // ==================== STAGE 2: SHOPPING ====================
+    function renderStage2() {
+      const banner = document.getElementById('shopBanner');
+      const icon = document.getElementById('shopIcon');
+      const title = document.getElementById('shopTitle');
+      if (state.location === 'supermarket') {
+        banner.className = 'rounded-3xl p-4 sm:p-5 border-4 border-sky-300 bg-sky-50 text-sky-900 flex flex-wrap items-center justify-between gap-3 shadow-sm';
+        icon.textContent = '🏪';
+        title.textContent = '超級市場';
+      } else {
+        banner.className = 'rounded-3xl p-4 sm:p-5 border-4 border-orange-300 bg-orange-50 text-orange-900 flex flex-wrap items-center justify-between gap-3 shadow-sm';
+        icon.textContent = '🏮';
+        title.textContent = '傳統街市';
+      }
+
+      // Render Category Tabs
+      const tabsEl = document.getElementById('categoryTabs');
+      tabsEl.innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeCat === cat.id;
+        return `
+          <button onclick="switchCategory('${cat.id}')" class="btn-cute whitespace-nowrap px-4 py-2.5 rounded-2xl border-2 font-black text-base sm:text-lg flex items-center gap-1.5 ${
+            active ? 'bg-orange-500 border-orange-600 text-white' : cat.color
+          }">
+            <span class="text-xl">${cat.emoji}</span>
+            <span>${cat.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Items Grid
+      const grid = document.getElementById('itemsGrid');
+      const items = INGREDIENTS.filter(i => i.cat === state.activeCat);
+      grid.innerHTML = items.map(item => `
+        <button onclick="addItemToCart('${item.id}', event)" class="btn-cute bg-white border-4 border-amber-200 hover:border-orange-400 rounded-3xl p-4 flex flex-col items-center gap-2 text-center">
+          <span class="text-5xl sm:text-6xl">${item.emoji}</span>
+          <span class="text-lg sm:text-xl font-black text-amber-950">${item.name}</span>
+          <span class="text-xs sm:text-sm font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">${item.desc}</span>
+        </button>
+      `).join('');
+
+      updateCartUI();
+    }
+
+    function switchCategory(catId) {
+      state.activeCat = catId;
+      const cat = CATEGORIES.find(c => c.id === catId);
+      if (cat) speak(cat.name);
+      renderStage2();
+    }
+
+    function addItemToCart(itemId, event) {
+      const item = INGREDIENTS.find(i => i.id === itemId);
+      if (!item) return;
+
+      const uid = item.id + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      state.cart.push({ ...item, uid });
+
+      speak(item.adj);
+      showToast(`買咗：${item.adj}！`);
+
+      // Flying animation
+      if (event) {
+        const startRect = event.currentTarget.getBoundingClientRect();
+        const basketRect = document.getElementById('basketIcon').getBoundingClientRect();
+        const flyer = document.createElement('div');
+        flyer.className = 'flying-item';
+        flyer.textContent = item.emoji;
+        flyer.style.left = (startRect.left + startRect.width / 2 - 24) + 'px';
+        flyer.style.top = (startRect.top + startRect.height / 2 - 24) + 'px';
+        document.body.appendChild(flyer);
+
+        requestAnimationFrame(() => {
+          flyer.style.left = (basketRect.left + 8) + 'px';
+          flyer.style.top = (basketRect.top + 8) + 'px';
+          flyer.style.transform = 'scale(0.4)';
+          flyer.style.opacity = '0.2';
+        });
+
+        setTimeout(() => flyer.remove(), 600);
+      }
+
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = state.cart.length;
+      document.getElementById('cartCountBadge').textContent = `${count} 件`;
+
+      const preview = document.getElementById('cartPreview');
+      if (count === 0) {
+        preview.innerHTML = `<span class="text-xs sm:text-sm font-bold text-gray-400">仲未有食材，最少揀 3 款啦！</span>`;
+      } else {
+        preview.innerHTML = state.cart.map(i => `<span title="${i.name}">${i.emoji}</span>`).join('');
+      }
+
+      const btn = document.getElementById('checkoutBtn');
+      if (count >= 3) {
+        btn.disabled = false;
+        btn.className = 'btn-cute bg-green-500 hover:bg-green-600 text-white font-black px-5 py-3 rounded-2xl text-base sm:text-lg whitespace-nowrap animate-pulse-soft';
+        btn.innerHTML = '🏠 結帳回家！';
+      } else {
+        btn.disabled = true;
+        btn.className = 'btn-cute bg-gray-300 text-gray-500 font-black px-5 py-3 rounded-2xl text-base sm:text-lg whitespace-nowrap cursor-not-allowed';
+        btn.innerHTML = `揀多 <span id="moreNeeded">${3 - count}</span> 款先`;
+      }
+    }
+
+    function checkoutAndGoHome() {
+      if (state.cart.length < 3) return;
+      speak('買夠餸啦，我哋返屋企打邊爐啦！');
+      goToStage(3);
+    }
+
+    // ==================== STAGE 3: COOKING ====================
+    function setupStage3() {
+      state.potItems = [];
+      state.cookProgress = 0;
+      state.isLidOn = false;
+      state.isCooked = false;
+      clearInterval(state.cookTimer);
+
+      selectSoup(state.selectedSoup, false);
+      document.getElementById('potLid').classList.add('hidden');
+      document.getElementById('lidBtnText').textContent = '冚蓋煮';
+      document.getElementById('finishCookBtn').classList.add('hidden');
+      updateCookProgressUI();
+      renderPotTray();
+      renderPotContents();
+    }
+
+    function selectSoup(soupId, doSpeak = true) {
+      state.selectedSoup = soupId;
+      const soup = SOUPS[soupId];
+      document.getElementById('soupSurface').style.backgroundColor = soup.bg;
+
+      document.querySelectorAll('.soup-btn').forEach(b => b.classList.remove('ring-4', 'ring-orange-500'));
+      const activeBtn = document.getElementById('soup-' + soupId);
+      if (activeBtn) activeBtn.classList.add('ring-4', 'ring-orange-500');
+
+      if (doSpeak) speak(soup.speech);
+    }
+
+    function renderPotTray() {
+      const tray = document.getElementById('potIngredientTray');
+      const cookable = state.cart.filter(i => !i.isDrink && !state.potItems.find(p => p.uid === i.uid));
+      const hasDrinks = state.cart.some(i => i.isDrink);
+
+      document.getElementById('drinksNote').classList.toggle('hidden', !hasDrinks);
+
+      if (cookable.length === 0) {
+        tray.innerHTML = `<div class="col-span-full text-center font-bold text-green-700 bg-green-50 p-3 rounded-2xl">所有食材都放咗落煲啦！</div>`;
+      } else {
+        tray.innerHTML = cookable.map(item => `
+          <button onclick="putItemInPot('${item.uid}')" class="btn-cute bg-amber-50 border-2 border-amber-300 hover:border-orange-400 rounded-2xl p-2 flex flex-col items-center gap-1">
+            <span class="text-3xl sm:text-4xl">${item.emoji}</span>
+            <span class="text-xs sm:text-sm font-black text-amber-900">${item.name}</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function putItemInPot(uid) {
+      const item = state.cart.find(i => i.uid === uid);
+      if (!item || item.isDrink) return;
+
+      state.potItems.push(item);
+      speak(`放${item.name}落去啦！滾緊啦！`);
+      renderPotTray();
+      renderPotContents();
+
+      // Enable stir & lid buttons
+      const stirBtn = document.getElementById('stirBtn');
+      const lidBtn = document.getElementById('lidBtn');
+      stirBtn.disabled = false;
+      lidBtn.disabled = false;
+      stirBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      lidBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+      // Add a bit of progress when adding food
+      addCookProgress(12);
+      startAutoCook();
+    }
+
+    function renderPotContents() {
+      const container = document.getElementById('potContents');
+      if (state.potItems.length === 0) {
+        container.innerHTML = `<span id="potEmptyHint" class="text-sm font-black text-amber-900/70 bg-white/60 px-3 py-1 rounded-full">未有餸，放啲落去啦！</span>`;
+      } else {
+        container.innerHTML = state.potItems.map(i => `<span class="inline-block animate-float">${i.emoji}</span>`).join('');
+      }
+    }
+
+    function startAutoCook() {
+      clearInterval(state.cookTimer);
+      state.cookTimer = setInterval(() => {
+        if (state.isCooked || state.potItems.length === 0) return;
+        const speed = state.isLidOn ? 7 : 3;
+        addCookProgress(speed);
+      }, 900);
+    }
+
+    function stirPot() {
+      if (state.potItems.length === 0) return;
+      const contents = document.getElementById('potContents');
+      contents.classList.add('stirring');
+      setTimeout(() => contents.classList.remove('stirring'), 800);
+      speak('攪拌下，好香呀！');
+      addCookProgress(18);
+    }
+
+    function toggleLid() {
+      state.isLidOn = !state.isLidOn;
+      const lid = document.getElementById('potLid');
+      const text = document.getElementById('lidBtnText');
+      if (state.isLidOn) {
+        lid.classList.remove('hidden');
+        text.textContent = '開蓋睇';
+        speak('冚蓋煮快啲熟！');
+      } else {
+        lid.classList.add('hidden');
+        text.textContent = '冚蓋煮';
+        speak('嘩，好多煙呀！');
+      }
+    }
+
+    function addCookProgress(amount) {
+      if (state.isCooked) return;
+      state.cookProgress = Math.min(100, state.cookProgress + amount);
+      updateCookProgressUI();
+
+      if (state.cookProgress >= 100) {
+        state.isCooked = true;
+        state.isLidOn = false;
+        document.getElementById('potLid').classList.add('hidden');
+        document.getElementById('lidBtnText').textContent = '冚蓋煮';
+        clearInterval(state.cookTimer);
+        speak('煮熟啦，可以食得啦！好香呀！');
+        document.getElementById('finishCookBtn').classList.remove('hidden');
+      }
+    }
+
+    function updateCookProgressUI() {
+      const bar = document.getElementById('cookProgressBar');
+      const pct = document.getElementById('cookPercent');
+      const status = document.getElementById('cookStatusText');
+      bar.style.width = state.cookProgress + '%';
+      pct.textContent = state.cookProgress + '%';
+
+      if (state.potItems.length === 0) {
+        status.textContent = '放食材落煲就可以開始煮！';
+      } else if (state.cookProgress < 100) {
+        status.textContent = state.isLidOn ? '冚好蓋滾緊啦，好快熟！' : '滾緊啦，試下攪拌或冚蓋！';
+      } else {
+        status.textContent = '🎉 煮熟啦，可以開飯啦！';
+      }
+    }
+
+    // ==================== STAGE 4: SERVE FAMILY ====================
+    function setupStage4() {
+      // Combine cooked pot items + drinks
+      const drinks = state.cart.filter(i => i.isDrink);
+      state.serveItems = [...state.potItems, ...drinks];
+      state.selectedServeUid = state.serveItems.length > 0 ? state.serveItems[0].uid : null;
+
+      // Reset plates
+      ['dad', 'mom', 'kid'].forEach(id => {
+        document.getElementById(`plate-${id}`).innerHTML = `<span class="text-xs text-gray-400 font-bold">空碟子</span>`;
+      });
+      document.getElementById('speakAlongCard').classList.add('hidden');
+
+      renderServeTray();
+    }
+
+    function renderServeTray() {
+      const tray = document.getElementById('serveTray');
+      document.getElementById('remainingCount').textContent = `剩低 ${state.serveItems.length} 款`;
+
+      if (state.serveItems.length === 0) {
+        tray.innerHTML = `<span class="text-lg font-black text-green-600">全部食物都分晒畀屋企人啦！</span>`;
+        return;
+      }
+
+      tray.innerHTML = state.serveItems.map(item => {
+        const selected = item.uid === state.selectedServeUid;
+        return `
+          <button onclick="selectServeItem('${item.uid}')" class="btn-cute px-3 py-2 rounded-2xl border-4 flex flex-col items-center gap-0.5 min-w-[80px] ${
+            selected ? 'bg-orange-100 border-orange-500 scale-105 shadow-lg' : 'bg-amber-50 border-amber-200'
+          }">
+            <span class="text-4xl">${item.emoji}</span>
+            <span class="text-xs sm:text-sm font-black text-amber-950">${item.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectServeItem(uid) {
+      state.selectedServeUid = uid;
+      const item = state.serveItems.find(i => i.uid === uid);
+      if (item) speak(item.name);
+      renderServeTray();
+    }
+
+    function giveFoodTo(memberId) {
+      if (state.serveItems.length === 0) return;
+      if (!state.selectedServeUid) {
+        showToast('請先揀一款食物或飲品！');
+        return;
+      }
+
+      const idx = state.serveItems.findIndex(i => i.uid === state.selectedServeUid);
+      if (idx === -1) return;
+
+      const item = state.serveItems.splice(idx, 1)[0];
+      state.selectedServeUid = state.serveItems.length > 0 ? state.serveItems[0].uid : null;
+
+      // Add to plate
+      const plate = document.getElementById(`plate-${memberId}`);
+      if (plate.textContent.includes('空碟子')) plate.innerHTML = '';
+      plate.innerHTML += `<span title="${item.name}">${item.emoji}</span>`;
+
+      // Animate avatar
+      const avatar = document.getElementById(`avatar-${memberId}`);
+      avatar.classList.remove('animate-jump');
+      void avatar.offsetWidth; // trigger reflow
+      avatar.classList.add('animate-jump');
+
+      // Speech & Speak-along Card
+      const member = FAMILY[memberId];
+      const verb = item.isDrink ? '飲' : '食';
+      const sentence = `${member.name}，請${verb}${item.name}！`;
+      const thankYou = member.thanks[Math.floor(Math.random() * member.thanks.length)];
+
+      document.getElementById(`bubble-${memberId}`).textContent = thankYou;
+      document.getElementById('speakAlongSentence').textContent = `「${sentence}」`;
+      document.getElementById('speakAlongCard').classList.remove('hidden');
+
+      speak(`${sentence} ${thankYou}`);
+      renderServeTray();
+
+      // Check completion
+      if (state.serveItems.length === 0) {
+        setTimeout(() => {
+          triggerCelebration();
+        }, 1600);
+      }
+    }
+
+    // ==================== CELEBRATION ====================
+    function triggerCelebration() {
+      speak('好叻呀！你係打邊爐小廚神！多謝你請屋企人食咁好味嘅打邊爐！');
+      document.getElementById('celebrationModal').classList.remove('hidden');
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const emojis = ['🎉', '✨', '🍲', '🏆', '❤️', '🌟'];
+      for (let i = 0; i < 30; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (2.2 + Math.random() * 2) + 's';
+        el.style.animationDelay = (Math.random() * 0.8) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }
+    }
+
+    // ==================== PARENT MODAL & RESET ====================
+    function toggleParentModal(show) {
+      document.getElementById('parentModal').classList.toggle('hidden', !show);
+    }
+
+    function resetGame() {
+      document.getElementById('celebrationModal').classList.add('hidden');
+      state.cart = [];
+      state.potItems = [];
+      state.serveItems = [];
+      state.selectedServeUid = null;
+      state.activeCat = 'veg';
+      state.cookProgress = 0;
+      state.isCooked = false;
+      state.isLidOn = false;
+      goToStage(1);
+      speak('再玩一次！今日想去超級市場定傳統街市呀？');
+    }
+
+    // Init
+    goToStage(1);
+  </script>
+</body>
+</html>
