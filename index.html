@@ -566,10 +566,10 @@
       ];
 
       const CATEGORIES = [
-        { id: 'all',     label: '全部 (17)' },
-        { id: 'veg',     label: '蔬菜 (4)' },
+        { id: 'all',     label: '全部 (21)' },
+        { id: 'veg',     label: '蔬菜 (7)' },
         { id: 'meat',    label: '肉類 (5)' },
-        { id: 'seafood', label: '海鮮 (4)' },
+        { id: 'seafood', label: '海鮮 (5)' },
         { id: 'drink',   label: '飲品 (4)' }
       ];
 
@@ -579,6 +579,9 @@
         { id: 'lettuce',   cat: 'veg',     name: '生菜',   adj: '綠色、爽脆嘅',     verb: '食', img: ASSETS.lettuce,   potRawImg: ASSETS.lettuce,         cookedImg: ASSETS.lettuce_cooked },
         { id: 'carrot',    cat: 'veg',     name: '紅蘿蔔', adj: '橙色、脆卜卜嘅',   verb: '食', img: ASSETS.carrot,    potRawImg: ASSETS.carrot,          cookedImg: ASSETS.carrot_cooked },
         { id: 'mushroom',  cat: 'veg',     name: '冬菇',   adj: '啡色、滑嘟嘟嘅',   verb: '食', img: ASSETS.mushroom,  potRawImg: ASSETS.mushroom,        cookedImg: ASSETS.mushroom_cooked },
+        { id: 'daikon',    cat: 'veg',     name: '白蘿蔔', adj: '白色、清甜多汁嘅', verb: '食', img: 'images/daikon.png',    potRawImg: 'images/daikon.png',    cookedImg: 'images/daikon.png' },
+        { id: 'broccoli',  cat: 'veg',     name: '西蘭花', adj: '綠色、爽口嘅',     verb: '食', img: 'images/broccoli.png',  potRawImg: 'images/broccoli.png',  cookedImg: 'images/broccoli.png' },
+        { id: 'pumpkin',   cat: 'veg',     name: '南瓜',   adj: '橙黃色、粉糯甜嘅', verb: '食', img: 'images/pumpkin.png',   potRawImg: 'images/pumpkin.png',   cookedImg: 'images/pumpkin.png' },
         // 肉類（落煲自動去碟）
         { id: 'beef',      cat: 'meat',    name: '肥牛',   adj: '薄切、香噴噴嘅',   verb: '食', img: ASSETS.beef,      potRawImg: ASSETS.beef_raw,        cookedImg: ASSETS.beef_cooked },
         { id: 'fishball',  cat: 'meat',    name: '魚蛋',   adj: '圓碌碌、彈牙嘅',   verb: '食', img: ASSETS.fishball,  potRawImg: ASSETS.fishball_cooked, cookedImg: ASSETS.fishball_cooked },
@@ -590,6 +593,7 @@
         { id: 'fish',      cat: 'seafood', name: '魚片',   adj: '白色、軟綿綿嘅',   verb: '食', img: ASSETS.fish,      potRawImg: ASSETS.fish_raw,        cookedImg: ASSETS.fish_cooked },
         { id: 'crabstick', cat: 'seafood', name: '蟹柳',   adj: '紅白色、一絲絲嘅', verb: '食', img: ASSETS.crabstick, potRawImg: ASSETS.crabstick_raw,   cookedImg: ASSETS.crabstick_cooked },
         { id: 'crab',      cat: 'seafood', name: '蟹',     adj: '大大隻、鮮甜嘅',   verb: '食', img: ASSETS.crab,      potRawImg: ASSETS.crab_raw,        cookedImg: ASSETS.crab_cooked },
+        { id: 'clam',      cat: 'seafood', name: '蜆',     adj: '鮮甜、飽滿嘅',     verb: '食', img: 'images/clam.png',  potRawImg: 'images/clam.png',      cookedImg: 'images/clam.png' },
         // 飲品
         { id: 'orange',    cat: 'drink',   name: '橙汁',   adj: '橙色、酸酸甜甜嘅', verb: '飲', img: ASSETS.orange,    potRawImg: ASSETS.orange,          cookedImg: ASSETS.orange },
         { id: 'soymilk',   cat: 'drink',   name: '豆漿',   adj: '奶白色、香滑嘅',   verb: '飲', img: ASSETS.soymilk,   potRawImg: ASSETS.soymilk,         cookedImg: ASSETS.soymilk },
@@ -659,10 +663,17 @@
         },
         {
           id: 'kid',
-          name: '我自己',
+          name: '哥哥',
           img: ASSETS.kid,
-          cheer: '嘩，我自己煮嘅最正！',
+          cheer: '多謝你呀！好好味！',
           bowlBox: { top: '59%', left: '38%', width: '24%', height: '15%' }
+        },
+        {
+          id: 'sister',
+          name: '姐姐',
+          img: 'images/sister.jpg',
+          cheer: '多謝你呀！好開心！',
+          bowlBox: { top: '64%', left: '35%', width: '30%', height: '16%' }
         }
       ];
 
@@ -703,7 +714,7 @@
         cookCountdown: 0,
         cooked: false,
         selectedServeId: null,
-        served: { dad: [], mom: [], kid: [] },
+        served: { dad: [], mom: [], kid: [], sister: [] },
         lastBouncedMember: null,
         practicedSentences: [],
         soundOn: true,
@@ -871,7 +882,7 @@
       }
 
       function getAllServedIds() {
-        return [].concat(state.served.dad, state.served.mom, state.served.kid);
+        return [].concat(state.served.dad, state.served.mom, state.served.kid, state.served.sister);
       }
 
       function getRemainingServeItems() {
@@ -886,8 +897,9 @@
         const bar = document.getElementById('stepperBar');
         if (!bar) return;
         bar.innerHTML = STEPS.map(s => {
-          const active = state.stage === s.num;
-          const done = state.stage > s.num;
+          const stageNum = state.stage === 'container' ? 2 : state.stage;
+          const active = stageNum === s.num;
+          const done = stageNum > s.num;
           const cls = active
             ? 'bg-[#E07A5F] text-white border-[#C65D42] shadow-sm'
             : done
@@ -904,7 +916,8 @@
         bar.querySelectorAll('.step-pill').forEach(btn => {
           btn.addEventListener('click', () => {
             const target = Number(btn.getAttribute('data-step'));
-            if (target < state.stage) {
+            const curStageNum = state.stage === 'container' ? 2 : state.stage;
+            if (target < curStageNum) {
               if (state.cookingTimer) { clearInterval(state.cookingTimer); state.cookingTimer = null; }
               state.stage = target;
               render();
@@ -933,12 +946,43 @@
                   <div class="w-full flex items-center justify-between gap-2">
                     <div>
                       <h3 class="text-xl sm:text-2xl font-extrabold text-[#4A3525]">${p.name}</h3>
-                      <p class="text-sm text-[#7A5C46] mt-0.5">${p.desc}</p>
+                      
                     </div>
                     <span class="btn-primary px-4 py-2 text-sm shrink-0">去呢度 →</span>
                   </div>
                 </button>
               `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      
+      function renderStageContainer() {
+        return `
+          <div class="animate-pop">
+            <div class="text-center mb-5">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFE8D6] text-[#B45334] text-xs sm:text-sm font-extrabold mb-2">超級市場・選擇購物工具</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#4A3525]">你想擺食材喺購物籃定購物車度？</h2>
+              <p class="text-sm sm:text-base text-[#7A5C46] mt-1">揀好之後，就可以開始揀打邊爐食材喇！</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+              <button type="button" data-pick-container="basket" class="pick-container-card card-warm p-5 sm:p-6 text-center flex flex-col items-center group cursor-pointer ${state.container === 'basket' ? 'card-selected' : ''}">
+                <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-[#FFFDF9] border border-[#F0E2D3] mb-4 flex items-center justify-center p-4">
+                  <img src="${ASSETS.basket}" alt="購物籃" class="w-full h-full irasutoya-img group-hover:scale-105 transition-transform duration-200" />
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-[#4A3525] mb-3">購物籃</h3>
+                <span class="btn-primary px-6 py-2.5 text-sm sm:text-base">用購物籃 →</span>
+              </button>
+
+              <button type="button" data-pick-container="cart" class="pick-container-card card-warm p-5 sm:p-6 text-center flex flex-col items-center group cursor-pointer ${state.container === 'cart' ? 'card-selected' : ''}">
+                <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-[#FFFDF9] border border-[#F0E2D3] mb-4 flex items-center justify-center p-4">
+                  <img src="${CUSTOM_IMAGES.cart}" alt="購物車" class="w-full h-full irasutoya-img group-hover:scale-105 transition-transform duration-200" />
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-[#4A3525] mb-3">購物車</h3>
+                <span class="btn-primary px-6 py-2.5 text-sm sm:text-base">用購物車 →</span>
+              </button>
             </div>
           </div>
         `;
@@ -1080,7 +1124,7 @@
                       <span class="w-8 h-8 rounded-full shrink-0 border-2 border-[#6B4F3A]" style="background:${b.badge}"></span>
                       <div class="min-w-0">
                         <div class="font-extrabold text-sm sm:text-base text-[#4A3525]">${b.name}</div>
-                        <div class="text-xs text-[#7A5C46] truncate">${b.desc}</div>
+                        
                       </div>
                     </button>
                   `;
@@ -1190,7 +1234,7 @@
                         <button type="button" data-drop-food="${it.id}" class="drop-food-btn bg-[#FFFDF9] hover:bg-[#FFF6EC] border-2 border-[#E8D5C4] hover:border-[#E07A5F] rounded-2xl p-2.5 flex flex-col items-center transition cursor-pointer">
                           <img src="${it.img}" alt="${it.name}" class="w-16 h-16 irasutoya-img mb-1" />
                           <span class="text-sm font-extrabold text-[#4A3525]">${it.name}</span>
-                          <span class="text-[11px] font-bold text-[#C65D42]">放落煲</span>
+                          
                         </button>
                       `).join('')}
                     </div>
@@ -1238,7 +1282,7 @@
               <div class="card-warm p-6 sm:p-8 text-center bg-gradient-to-b from-[#FFFDF9] to-[#FFF2E2] border-[#E8B892]">
                 <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#FFE3B3] border-4 border-[#E07A5F] text-4xl mb-3 shadow-md animate-float">🏅</div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-[#4A3525]">恭喜你！成為打邊爐小廚神！</h2>
-                <p class="text-sm sm:text-base text-[#7A5C46] mt-1.5">爸爸、媽媽同你自己嘅碗都裝滿香噴噴嘅食物，仲講咗好多有禮貌嘅完整句子！</p>
+                <p class="text-sm sm:text-base text-[#7A5C46] mt-1.5">爸爸、媽媽、哥哥同姐姐嘅碗都裝滿香噴噴嘅食物，仲講咗好多有禮貌嘅完整句子！</p>
 
                 ${state.practicedSentences.length > 0 ? `
                   <div class="mt-5 max-w-xl mx-auto text-left bg-white border-2 border-[#E8D5C4] rounded-2xl p-4">
@@ -1280,7 +1324,7 @@
                       }">
                         <img src="${it.cookedImg}" alt="${it.name}" class="w-16 h-16 irasutoya-img mb-1" />
                         <span class="text-sm font-extrabold text-[#4A3525]">${it.name}</span>
-                        <span class="text-[11px] text-[#8E6249] font-semibold">${it.adj}</span>
+                        
                       </button>
                     `;
                   }).join('')}
@@ -1289,7 +1333,7 @@
             `}
 
             <!-- 3 Family Members Holding Empty Bowls -> Cooked Food Appears Directly Inside Each Bowl! -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               ${FAMILY.map(member => {
                 const allMemberItems = state.served[member.id].map(getItem).filter(Boolean);
                 const bowlFoods = allMemberItems.filter(it => it.cat !== 'drink');
@@ -1368,8 +1412,30 @@
             if (!p) return;
             playSfx('pop');
             state.place = placeId;
+            if (placeId === 'supermarket') {
+              state.stage = 'container';
+              speak('今日我哋去超級市場買餸打邊爐！你想擺食材喺購物籃定購物車度呀？');
+            } else {
+              state.container = 'basket';
+              state.stage = 2;
+              speak(p.sentence);
+            }
+            render();
+          });
+        });
+
+        
+        // Stage Container: Pick basket or cart after entering supermarket
+        root.querySelectorAll('.pick-container-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = btn.getAttribute('data-pick-container');
+            if (!chosen) return;
+            playSfx('pop');
+            state.container = chosen;
             state.stage = 2;
-            speak(p.sentence);
+            speak(chosen === 'cart'
+              ? '我揀用購物車擺食材，一齊去買打邊爐食材啦！'
+              : '我揀用購物籃擺食材，一齊去買打邊爐食材啦！');
             render();
           });
         });
@@ -1540,7 +1606,7 @@
           btnGoServe.addEventListener('click', () => {
             playSfx('pop');
             state.stage = 4;
-            state.served = { dad: [], mom: [], kid: [] };
+            state.served = { dad: [], mom: [], kid: [], sister: [] };
             state.practicedSentences = [];
             state.selectedServeId = state.cartIds[0] || null;
             state.lastBouncedMember = null;
@@ -1613,6 +1679,7 @@
         const root = document.getElementById('stageRoot');
         if (!root) return;
         if (state.stage === 1) root.innerHTML = renderStage1();
+        else if (state.stage === 'container') root.innerHTML = renderStageContainer();
         else if (state.stage === 2) root.innerHTML = renderStage2();
         else if (state.stage === 3) root.innerHTML = renderStage3();
         else root.innerHTML = renderStage4();
@@ -1637,7 +1704,7 @@
         state.cookCountdown = 0;
         state.cooked = false;
         state.selectedServeId = null;
-        state.served = { dad: [], mom: [], kid: [] };
+        state.served = { dad: [], mom: [], kid: [], sister: [] };
         state.lastBouncedMember = null;
         state.practicedSentences = [];
         playSfx('pop');
