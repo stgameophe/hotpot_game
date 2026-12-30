@@ -183,6 +183,33 @@
     .animate-stir { animation: stirWobble 0.65s ease-in-out; }
     .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
 
+    @keyframes ladleStir {
+      0%   { opacity: 0; transform: translate(-50%, -65%) rotate(18deg) scale(0.9); }
+      15%  { opacity: 1; transform: translate(-42%, -52%) rotate(-8deg) scale(1); }
+      40%  { opacity: 1; transform: translate(-58%, -44%) rotate(14deg) scale(1.03); }
+      65%  { opacity: 1; transform: translate(-40%, -48%) rotate(-10deg) scale(1.02); }
+      85%  { opacity: 1; transform: translate(-52%, -54%) rotate(8deg) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -68%) rotate(18deg) scale(0.9); }
+    }
+
+    .stir-ladle {
+      position: absolute;
+      left: 54%;
+      top: 42%;
+      width: 52%;
+      height: 52%;
+      z-index: 28;
+      pointer-events: none;
+      opacity: 0;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 8px rgba(74, 53, 37, 0.22));
+    }
+
+    .stir-ladle.is-stirring {
+      animation: ladleStir 1.05s ease-in-out forwards;
+    }
+
+
     .steam-wisp {
       position: absolute;
       width: 20px;
@@ -438,7 +465,7 @@
           <p class="text-[#5C4434]">先讓孩子說出顏色或質感形容詞，例如：「買<strong>黃色、甜甜嘅</strong>粟米」、「買<strong>圓碌碌、彈牙嘅</strong>魚蛋」或「<strong>香噴噴、多汁嘅</strong>牛丸」。</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-white border border-[#E8D5C4]">
-          <div class="font-extrabold text-[#C65D42] mb-1">3. 煮邊爐（動詞＋生熟變化觀察）</div>
+          <div class="font-extrabold text-[#C65D42] mb-1">3. 打邊爐（動詞＋生熟變化觀察）</div>
           <p class="text-[#5C4434]">引導孩子觀察食材「未煮（生）」與「煮熟浸喺湯入面」的顏色形狀變化，練習「首先、跟住、然後、最後」。</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-white border border-[#E8D5C4]">
@@ -511,12 +538,22 @@
         crab_cooked:      "data:image/webp;base64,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"
       };
 
+      
+      const CART_FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g stroke="#5C4434" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M16 28h14l12 46h52l10-34H34" fill="#ECE7E1"/><path d="M38 40h62M42 52h54M45 64h48M54 40l4 34M70 40v34M86 40l-4 34" stroke-width="2.5"/><path d="M12 24h16" stroke="#E07A5F" stroke-width="7"/><path d="M42 74l-4 12h54"/><circle cx="48" cy="96" r="7" fill="#7A6557"/><circle cx="86" cy="96" r="7" fill="#7A6557"/></g></svg>`);
+      const LADLE_FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140"><g stroke="#4A3525" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M84 52 L116 14 C120 9 127 12 124 19 L93 58 Z" fill="#4A4A4A"/><path d="M48 92 L86 50 L92 55 L54 97 Z" fill="#D9D9D9"/><path d="M84 55 L88 64 L82 61 Z" fill="#B8B8B8"/><ellipse cx="38" cy="100" rx="22" ry="13" transform="rotate(-18 38 100)" fill="#C9C9C9"/><path d="M18 105 C24 122 50 120 58 98" fill="#E5E5E5"/></g></svg>`);
+      const CUSTOM_IMAGES = {
+        supermarket: "images/supermarket.jpg",
+        cart: "images/cart.png",
+        ladle: "images/ladle.png"
+      };
+
       const PLACES = [
         {
           id: 'supermarket',
           name: '超級市場',
           desc: '冷氣好涼爽，貨架整齊，推住購物車買嘢！',
-          img: ASSETS.supermarket,
+          img: CUSTOM_IMAGES.supermarket,
+          fallbackImg: ASSETS.supermarket,
           sentence: '今日我哋去超級市場買餸打邊爐！'
         },
         {
@@ -644,8 +681,8 @@
       const STEPS = [
         { num: 1, title: '揀地點' },
         { num: 2, title: '買食材' },
-        { num: 3, title: '煮邊爐' },
-        { num: 4, title: '分食物' }
+        { num: 3, title: '打邊爐' },
+        { num: 4, title: '畀食物' }
       ];
 
       // ============================================================
@@ -654,6 +691,8 @@
       const state = {
         stage: 1,
         place: null,
+        container: 'basket',
+        isStirring: false,
         activeCat: 'all',
         cartIds: [],
         brothId: 'corn_broth',
@@ -889,7 +928,7 @@
               ${PLACES.map(p => `
                 <button type="button" data-place="${p.id}" class="place-card card-warm p-4 sm:p-5 text-left flex flex-col items-center group cursor-pointer ${state.place === p.id ? 'card-selected' : ''}">
                   <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-[#F0E2D3] mb-4 flex items-center justify-center p-2">
-                    <img src="${p.img}" alt="${p.name}" class="w-full h-full irasutoya-scene rounded-xl group-hover:scale-[1.03] transition-transform duration-200" />
+                    <img src="${p.img}" alt="${p.name}" ${p.fallbackImg ? `onerror="this.onerror=null;this.src=\'${p.fallbackImg}\';"` : ''} class="w-full h-full irasutoya-scene rounded-xl group-hover:scale-[1.03] transition-transform duration-200" />
                   </div>
                   <div class="w-full flex items-center justify-between gap-2">
                     <div>
@@ -911,32 +950,57 @@
         const foodCount = getFoodCartItems().length;
         const canProceed = foodCount >= 1;
 
+        const isSupermarket = state.place === 'supermarket';
+        const isCart = isSupermarket && state.container === 'cart';
+        const containerLabel = isCart ? '購物車' : '購物籃';
+        const containerImg = isCart ? CUSTOM_IMAGES.cart : ASSETS.basket;
+
         return `
           <div class="animate-pop space-y-5">
-            <!-- Header + Basket Bar -->
-            <div class="card-warm p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <div id="basketIconTarget" class="relative w-16 h-16 rounded-2xl bg-[#FFFDF9] border-2 border-[#E8D5C4] p-1.5 shrink-0 flex items-center justify-center">
-                  <img src="${ASSETS.basket}" alt="購物籃" class="w-full h-full irasutoya-img" />
-                  <span class="absolute -top-2 -right-2 min-w-[26px] h-[26px] px-1.5 rounded-full bg-[#E07A5F] text-white text-xs font-extrabold flex items-center justify-center shadow">
-                    ${state.cartIds.length}
-                  </span>
+            <!-- Header + Basket/Cart Bar -->
+            <div class="card-warm p-4 sm:p-5 flex flex-col gap-4">
+              <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <div id="basketIconTarget" class="relative w-16 h-16 rounded-2xl bg-[#FFFDF9] border-2 border-[#E8D5C4] p-1.5 shrink-0 flex items-center justify-center">
+                    <img src="${containerImg}" alt="${containerLabel}" ${isCart ? 'onerror="this.onerror=null;this.src=CART_FALLBACK_SVG;"' : ''} class="w-full h-full irasutoya-img" />
+                    <span class="absolute -top-2 -right-2 min-w-[26px] h-[26px] px-1.5 rounded-full bg-[#E07A5F] text-white text-xs font-extrabold flex items-center justify-center shadow">
+                      ${state.cartIds.length}
+                    </span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-[#B4654A]">第二步・${placeObj.name}採購中</div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#4A3525]">揀你鍾意嘅食材同飲品！</h2>
+                    <p class="text-xs sm:text-sm text-[#7A5C46]">建議揀 3 至 6 款（至少 1 款落煲食材），再按右邊開始打邊爐！</p>
+                  </div>
                 </div>
-                <div>
-                  <div class="text-xs font-bold text-[#B4654A]">第二步・${placeObj.name}採購中</div>
-                  <h2 class="text-xl sm:text-2xl font-extrabold text-[#4A3525]">揀你鍾意嘅食材同飲品！</h2>
-                  <p class="text-xs sm:text-sm text-[#7A5C46]">建議揀 3 至 6 款（至少 1 款落煲食材），再按右邊開始煮！</p>
-                </div>
+                <button id="btnGoCook" type="button" class="btn-primary px-6 py-3 text-base w-full md:w-auto shrink-0" ${canProceed ? '' : 'disabled'}>
+                  買好晒，返屋企打邊爐！（${state.cartIds.length}）
+                </button>
               </div>
-              <button id="btnGoCook" type="button" class="btn-primary px-6 py-3 text-base w-full md:w-auto shrink-0" ${canProceed ? '' : 'disabled'}>
-                買好晒，返屋企煮！（${state.cartIds.length}）
-              </button>
+
+              ${isSupermarket ? `
+                <div class="pt-3 border-t border-[#EFE0D1] flex flex-wrap items-center gap-2.5">
+                  <span class="text-xs sm:text-sm font-extrabold text-[#6B4F3A]">你想將食材擺喺邊度？</span>
+                  <button type="button" data-container="basket" class="container-toggle inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 text-xs sm:text-sm font-extrabold transition ${
+                    !isCart ? 'bg-[#FFF3E8] border-[#E07A5F] text-[#B45334] shadow-xs' : 'bg-white border-[#E8D5C4] text-[#7A5C46] hover:bg-[#FFFBF6]'
+                  }">
+                    <img src="${ASSETS.basket}" alt="購物籃" class="w-6 h-6 irasutoya-img" />
+                    <span>購物籃</span>
+                  </button>
+                  <button type="button" data-container="cart" class="container-toggle inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 text-xs sm:text-sm font-extrabold transition ${
+                    isCart ? 'bg-[#FFF3E8] border-[#E07A5F] text-[#B45334] shadow-xs' : 'bg-white border-[#E8D5C4] text-[#7A5C46] hover:bg-[#FFFBF6]'
+                  }">
+                    <img src="${CUSTOM_IMAGES.cart}" alt="購物車" onerror="this.onerror=null;this.src=CART_FALLBACK_SVG;" class="w-6 h-6 irasutoya-img" />
+                    <span>購物車</span>
+                  </button>
+                </div>
+              ` : ''}
             </div>
 
             <!-- Selected Cart Chips -->
             ${state.cartIds.length > 0 ? `
               <div class="bg-[#FFFDF9] border-2 border-dashed border-[#E2C9B2] rounded-2xl p-3 flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-extrabold text-[#8B634B] mr-1">購物籃內（點擊可放回）：</span>
+                <span class="text-xs font-extrabold text-[#8B634B] mr-1">${containerLabel}內（點擊可放回）：</span>
                 ${state.cartIds.map(id => {
                   const it = getItem(id);
                   if (!it) return '';
@@ -976,7 +1040,7 @@
                       <img src="${item.img}" alt="${item.name}" class="w-full h-full irasutoya-img" />
                     </div>
                     <div class="text-base sm:text-lg font-extrabold text-[#4A3525] leading-tight">${item.name}</div>
-                    <div class="mt-1 px-2.5 py-0.5 rounded-full bg-[#FFF3E6] text-[#9E5A3B] text-xs font-bold">${item.adj}</div>
+                    
                   </button>
                 `;
               }).join('')}
@@ -999,7 +1063,7 @@
             <div class="card-warm p-4 sm:p-5">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <div>
-                  <span class="text-xs font-bold text-[#B4654A]">第三步・準備同煮邊爐</span>
+                  <span class="text-xs font-bold text-[#B4654A]">第三步・準備同打邊爐</span>
                   <h2 class="text-xl sm:text-2xl font-extrabold text-[#4A3525]">1. 先揀一款鍾意嘅湯底</h2>
                 </div>
                 <span class="text-xs sm:text-sm font-bold text-[#6F8F7D] bg-[#EAF5EE] px-3 py-1 rounded-full self-start sm:self-auto">
@@ -1065,6 +1129,9 @@
                     <div class="bubble-dot" style="left:64%; top:45%; animation-delay:0.75s;"></div>
                   ` : ''}
 
+                  <!-- Stirring Soup Ladle (appears when clicking 攪一攪) -->
+                  <img id="stirLadleImg" src="${CUSTOM_IMAGES.ladle}" alt="湯勺" onerror="this.onerror=null;this.src=LADLE_FALLBACK_SVG;" class="stir-ladle ${state.isStirring ? 'is-stirring' : ''}" />
+
                   <!-- Matching Hand-Drawn Irasutoya Clay Pot Lid -->
                   <img src="${ASSETS.pot_lid}" alt="陶土煲蓋" class="pot-lid-img ${state.lidClosed ? '' : 'lid-off'}" />
 
@@ -1095,7 +1162,7 @@
 
                 ${state.cooked ? `
                   <button id="btnGoServe" type="button" class="btn-primary w-full py-3.5 px-6 text-lg mt-3 animate-pop">
-                    開飯喇！去分食物畀屋企人 →
+                    開飯喇！去畀食物／飲品屋企人 →
                   </button>
                 ` : `
                   <p class="text-xs sm:text-sm text-[#7A5C46] mt-3 text-center">
@@ -1196,8 +1263,8 @@
               <div class="card-warm p-4 sm:p-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                   <div>
-                    <span class="text-xs font-bold text-[#B4654A]">第四步・分食物畀屋企人</span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#4A3525]">揀一樣煮熟咗嘅食物，夾入屋企人個碗度！</h2>
+                    <span class="text-xs font-bold text-[#B4654A]">第四步・畀食物／飲品屋企人</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#4A3525]">揀一樣食物或飲品，畀屋企人啦！</h2>
                   </div>
                   <span class="text-xs sm:text-sm font-extrabold text-[#C65D42] bg-[#FFE8D6] px-3.5 py-1 rounded-full self-start sm:self-auto">
                     仲有 ${remaining.length} 份未分
@@ -1260,7 +1327,7 @@
 
                     ${!allDone && activeItem ? `
                       <button type="button" data-serve-to="${member.id}" class="serve-to-btn btn-primary w-full py-2.5 px-4 text-sm sm:text-base mt-2.5">
-                        ${activeItem.cat === 'drink' ? `遞「${activeItem.name}」畀${member.name}` : `夾「${activeItem.name}」入${member.name}個碗`}
+                        畀「${activeItem.name}」${member.name}
                       </button>
                     ` : ''}
 
@@ -1275,7 +1342,7 @@
                           `).join('')}
                         </div>
                       ` : `
-                        <div class="text-xs text-[#B39B8A] py-1">個碗仲係空嘅，快啲夾食物畀${member.name}啦！</div>
+                        <div class="text-xs text-[#B39B8A] py-1">個碗仲係空嘅，快啲畀食物${member.name}啦！</div>
                       `}
                     </div>
                   </div>
@@ -1303,6 +1370,18 @@
             state.place = placeId;
             state.stage = 2;
             speak(p.sentence);
+            render();
+          });
+        });
+
+        // Stage 2: Supermarket container toggle (購物籃 / 購物車)
+        root.querySelectorAll('.container-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = btn.getAttribute('data-container');
+            if (!chosen || state.container === chosen) return;
+            state.container = chosen;
+            playSfx('pop');
+            speak(chosen === 'cart' ? '我揀咗擺食材喺購物車度！' : '我揀咗擺食材喺購物籃度！');
             render();
           });
         });
@@ -1396,12 +1475,13 @@
           });
         });
 
-        // Stage 3: Stir
+        // Stage 3: Stir (with animated soup ladle)
         const btnStir = document.getElementById('btnStir');
         if (btnStir) {
           btnStir.addEventListener('click', () => {
-            if (state.stirCount >= 2) return;
+            if (state.stirCount >= 2 || state.isStirring) return;
             state.stirCount += 1;
+            state.isStirring = true;
             playSfx('stir');
             const wrap = document.getElementById('potVisualWrap');
             if (wrap) {
@@ -1409,12 +1489,21 @@
               void wrap.offsetWidth;
               wrap.classList.add('animate-stir');
             }
+            const ladleEl = document.getElementById('stirLadleImg');
+            if (ladleEl) {
+              ladleEl.classList.remove('is-stirring');
+              void ladleEl.offsetWidth;
+              ladleEl.classList.add('is-stirring');
+            }
             if (state.stirCount === 1) {
-              speak('慢慢攪一攪啲食材，小心熱呀！');
+              speak('用湯勺慢慢攪一攪啲食材，小心熱呀！');
             } else {
               speak('攪勻晒喇！依家可以冚蓋煮熟佢！');
             }
-            setTimeout(() => render(), 360);
+            setTimeout(() => {
+              state.isStirring = false;
+              render();
+            }, 1050);
           });
         }
 
@@ -1438,7 +1527,7 @@
                 state.lidClosed = false;
                 state.cooked = true;
                 playSfx('done');
-                speak('嘩！打開蓋香噴噴，全部食材煮熟晒喇！我哋去分食物畀屋企人啦！');
+                speak('嘩！打開蓋香噴噴，全部食材煮熟晒喇！我哋去畀食物／飲品屋企人啦！');
               }
               render();
             }, 950);
@@ -1484,9 +1573,7 @@
             state.lastBouncedMember = memberId;
             state.selectedServeId = null;
 
-            const line = memberId === 'kid'
-              ? `我自己${item.verb}${item.adj}${item.name}，好好味呀！`
-              : `${member.name}，請你${item.verb}${item.adj}${item.name}！`;
+            const line = `畀${item.name}${member.name}！`;
 
             state.practicedSentences.push(line);
 
@@ -1539,6 +1626,8 @@
         }
         state.stage = 1;
         state.place = null;
+        state.container = 'basket';
+        state.isStirring = false;
         state.activeCat = 'all';
         state.cartIds = [];
         state.brothId = 'corn_broth';
