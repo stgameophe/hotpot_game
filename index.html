@@ -1268,7 +1268,7 @@
 
                 ${state.cooked ? `
                   <button id="btnGoServe" type="button" class="btn-primary w-full py-3.5 px-6 text-lg mt-3 animate-pop">
-                    開飯喇！去畀食物／飲品屋企人 →
+                    開飯喇！去畀食物或飲品屋企人 →
                   </button>
                 ` : `
                   <p class="text-xs sm:text-sm text-[#7A5C46] mt-3 text-center">
@@ -1369,7 +1369,7 @@
               <div class="card-warm p-4 sm:p-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                   <div>
-                    <span class="text-xs font-bold text-[#B4654A]">第四步・畀食物／飲品屋企人</span>
+                    <span class="text-xs font-bold text-[#B4654A]">第四步・畀食物或飲品屋企人</span>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-[#4A3525]">揀一樣食物或飲品，畀屋企人啦！</h2>
                   </div>
                   <span class="text-xs sm:text-sm font-extrabold text-[#C65D42] bg-[#FFE8D6] px-3.5 py-1 rounded-full self-start sm:self-auto">
@@ -1655,7 +1655,7 @@
                 state.lidClosed = false;
                 state.cooked = true;
                 playSfx('done');
-                speak('嘩！打開蓋香噴噴，全部食材煮熟晒喇！我哋去畀食物／飲品屋企人啦！');
+                speak('嘩！打開蓋香噴噴，全部食材煮熟晒喇！我哋去畀食物或飲品屋企人啦！');
               }
               render();
             }, 950);
